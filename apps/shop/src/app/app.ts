@@ -1,8 +1,9 @@
 import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import {  RouterOutlet } from '@angular/router';
+import { AuthComponent } from './features/auth/auth.component';
 
 @Component({
-  imports: [RouterModule],
+  imports: [RouterOutlet,AuthComponent],
   selector: 'app-root',
   templateUrl: './app.html',
   styleUrl: './app.css',

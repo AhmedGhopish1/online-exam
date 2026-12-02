@@ -1,0 +1,69 @@
+<div class="p-4">
+  <app-pageheader
+    [heading]="title() + ' Exams'"
+    [backLink]="'/dashboard/diplomas'"
+  >
+   <div><svg LucideBookOpenCheck class="h-3.5 w-3.5"></svg></div>
+  </app-pageheader>
+
+  <div class="mt-5 flex w-full flex-col gap-4 bg-white p-4">
+    @for (exam of exams(); track exam.id) {
+      <div class="group relative flex gap-4 border border-transparent bg-blue-50 p-3 transition hover:border-dashed hover:border-blue-400">
+        <div class="flex size-16 shrink-0 items-center justify-center border border-blue-200 bg-blue-100">
+          <img [src]="exam.image" [alt]="exam.title" class="size-10 object-contain"/>
+        </div>
+
+        <div class="flex-1">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="text-base font-semibold text-blue-600 ">{{ exam.title }}</h3>
+
+            <div class="flex items-center gap-2 text-xs text-slate-700">
+              <span class="flex items-center gap-1">
+                <svg lucideCircleHelp class="h-3.5 w-3.5"></svg>
+                {{ exam.questionsCount }} Questions
+              </span>
+              <span class="h-3 w-px bg-slate-400"></span>
+              <span class="flex items-center gap-1">
+                <svg lucideClock class="h-3.5 w-3.5"></svg>
+                {{ exam.duration }} minutes
+              </span>
+            </div>
+          </div>
+
+          <p
+            class="mt-1 text-xs text-slate-500"
+            [class.line-clamp-3]="!expanded().has(exam.id)"
+          >
+            {{ exam.description }}
+          </p>
+
+          <div class="mt-1 flex items-center justify-between">
+            <button
+              type="button"
+              (click)="toggle(exam.id)"
+              class="text-xs font-semibold text-slate-800 hover:underline"
+            >
+              {{ expanded().has(exam.id) ? 'See Less' : 'See More' }}
+            </button>
+
+            <a
+              [routerLink]="['/dashboard/examquestions', exam.id]"
+              class="flex items-center gap-2 bg-blue-600 px-3 py-1 text-xs font-medium text-white opacity-0 transition group-hover:opacity-100 cursor-pointer"
+            >
+              START
+              <svg lucideArrowRight class="h-3.5 w-3.5"></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="py-8 text-center text-sm text-slate-500">
+        No exams yet in this diploma
+      </p>
+    }
+
+    @if (exams().length) {
+      <p class="py-4 text-center text-xs text-slate-600">End of list</p>
+    }
+  </div>
+</div>

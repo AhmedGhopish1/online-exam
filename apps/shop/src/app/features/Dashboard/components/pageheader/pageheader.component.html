@@ -1,0 +1,19 @@
+<div class="flex items-stretch gap-1">
+  @if (backLink(); as link) {
+    <a
+      [routerLink]="link"
+      aria-label="Back"
+      class="flex w-7 shrink-0 items-center justify-center border border-blue-600 bg-white text-blue-600 hover:bg-blue-50"
+    >
+      <svg lucideChevronLeft class="h-4 w-4"></svg>
+    </a>
+  }
+
+  <header class="flex flex-1 items-center gap-3 bg-blue-600 px-4 py-3 text-white">
+    <!-- the icon is projected, so any Lucide icon can be used -->
+    <span class="flex shrink-0 [&>svg]:h-6 [&>svg]:w-6">
+      <ng-content select="div" />
+    </span>
+    <h1 class="text-2xl font-semibold">{{ heading() }}</h1>
+  </header>
+</div>

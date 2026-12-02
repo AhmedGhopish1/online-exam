@@ -1,0 +1,50 @@
+  <aside class="sticky top-0 hidden h-screen w-60 shrink-0 flex-col justify-between bg-blue-50 px-7 py-7 md:flex">
+    <div class="flex flex-col gap-10">
+      <div class="flex flex-col gap-2">
+        <span class=" text-3xl font-black font-mono tracking-tighter text-slate-700">ELEVATE</span>
+
+        <div class="flex items-center gap-2 text-blue-600">
+          <svg lucideFolderCode class="h-5 w-5 fill-blue-600 stroke-white"></svg>
+          <span class="font-medium">Exam App</span>
+        </div>
+      </div>
+
+      <nav class="flex flex-col gap-2">
+        @for (link of links; track link.path) {
+          <a
+            #rla="routerLinkActive"
+            routerLinkActive
+            [routerLink]="link.path"
+            class="flex items-center gap-2 border px-3 py-2 text-sm"
+            [class]="rla.isActive ? 'border-blue-400 bg-blue-100 text-blue-600' : 'border-transparent text-slate-500 hover:bg-blue-100'"
+          >
+            @if (link.icon === 'diplomas') {
+              <svg lucideGraduationCap class="h-4 w-4"></svg>
+            } @else {
+              <svg lucideUser class="h-4 w-4"></svg>
+            }
+            <span>{{ link.label }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+
+    <div class="flex items-center gap-3">
+      @if (user.avatar) {
+        <img [src]="user.avatar" [alt]="user.firstName" class="h-9 w-9 shrink-0 border border-blue-500 object-cover" />
+      } @else {
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center border border-blue-500 bg-blue-100 text-sm text-blue-600">
+          {{ user.firstName.charAt(0) }}
+        </div>
+      }
+
+      <div class="flex min-w-0 flex-1 flex-col">
+        <span class="truncate text-xs font-medium text-blue-600">{{ user.firstName }}</span>
+        <span class="truncate text-xs text-slate-500">{{ user.email }}</span>
+      </div>
+
+      <button type="button" aria-label="User menu" class="text-slate-400 hover:text-slate-700">
+        <svg lucideEllipsisVertical class="h-4 w-4"></svg>
+      </button>
+    </div>
+  </aside>

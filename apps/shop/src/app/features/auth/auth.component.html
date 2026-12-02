@@ -1,0 +1,47 @@
+<main class="flex flex-col md:flex-row min-h-screen">
+ <section class="w-full md:w-1/2 ">
+    <aside class="relative flex h-full min-h-[28rem] flex-col overflow-hidden bg-blue-50/60 p-10 font-mono lg:p-20">
+      <div class="absolute -right-32 top-32 h-96 w-96 rounded-full bg-blue-300/50 blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-32 h-[28rem] w-[28rem] rounded-full bg-blue-300/50 blur-3xl"></div>
+
+     
+      <header class="relative flex items-center gap-2 text-blue-600">
+        <svg lucideFolderCode class="h-5 w-5"></svg>
+        <span class="font-medium">Exam App</span>
+      </header>
+
+      
+      <div class="relative flex flex-1 flex-col justify-center gap-10 py-12">
+        <h1 class="max-w-md font-sans text-2xl font-bold text-slate-800">
+          {{ headline }}
+        </h1>
+
+        <ul class="flex max-w-md flex-col gap-7">
+          @for (feature of features; track feature.title) {
+            <li class="flex gap-4">
+              <span class="flex h-6 w-6 shrink-0 items-center justify-center border border-blue-600 text-blue-600">
+                @switch (feature.icon) {
+                  @case ('brain') { <svg lucideBrain class="h-4 w-4"></svg> }
+                  @case ('book') { <svg lucideBookOpenCheck class="h-4 w-4"></svg> }
+                  @case ('form') { <svg lucideRectangleEllipsis class="h-4 w-4"></svg> }
+                }
+              </span>
+
+              <div class="flex flex-col gap-1">
+                <h2 class="font-medium text-blue-600">{{ feature.title }}</h2>
+                <p class="text-sm text-slate-600">{{ feature.description }}</p>
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </aside>
+  </section>
+
+    <section class="sec2 w-full md:w-1/2">
+        <div class="second-half">
+            
+             <router-outlet></router-outlet>
+        </div>
+    </section>
+</main>

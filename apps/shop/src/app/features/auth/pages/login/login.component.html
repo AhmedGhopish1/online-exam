@@ -1,0 +1,82 @@
+<div class="min-h-screen flex items-center justify-center bg-white font-mono w-full">
+  <form [formGroup]="loginForm" (ngSubmit)="submit()" class="flex flex-col gap-4 w-full max-w-sm">
+    <h1 class="text-2xl font-bold text-slate-800 font-sans">Login</h1>
+
+    <div class="flex flex-col gap-1">
+      <label for="username" class="text-sm">Username</label>
+      <input
+        id="username"
+        type="text"
+        formControlName="username"
+        placeholder="user123"
+        autocomplete="username"
+        (input)="errorMsg.set('')"
+        class="border rounded px-3 py-2 text-sm focus:outline-none"
+        [class]="invalid('username') ? 'border-red-500' : 'border-gray-200 focus:border-blue-400'"
+      />
+      @if (invalid('username')) {
+        <small class="text-red-500">Your username is required</small>
+      }
+    </div>
+
+    <div class="flex flex-col gap-1">
+      <label for="password" class="text-sm">Password</label>
+      <div
+        class="flex items-center border rounded px-3 py-2"
+        [class]="invalid('password') ? 'border-red-500' : 'border-gray-200'"
+      >
+        <input
+          id="password"
+          [type]="showPassword() ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="********"
+          autocomplete="current-password"
+          (input)="errorMsg.set('')"
+          class="flex-1 min-w-0 text-sm focus:outline-none"
+        />
+        <button
+          type="button"
+          (click)="showPassword.set(!showPassword())"
+          class="text-gray-400 hover:text-gray-600"
+          [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+        >
+          @if (showPassword()) {
+            <svg lucideEyeOff class="h-4 w-4"></svg>
+          } @else {
+            <svg lucideEye class="h-4 w-4"></svg>
+          }
+        </button>
+      </div>
+      @if (invalid('password')) {
+        <small class="text-red-500">Your password is required</small>
+      }
+      <a [routerLink]="['/auth/forgotPassword']" routerLinkActive="router-link-active"  class="self-end text-xs text-blue-600">Forgot your password?</a>
+    </div>
+
+    @if (errorMsg()) {
+      <p class="border border-red-300 bg-red-50 text-red-500 text-xs text-center rounded py-2">
+        {{ errorMsg() }}
+      </p>
+    }
+
+    <button
+      type="submit"
+      [disabled]="loading()"
+      class="flex items-center justify-center gap-2 bg-blue-600 text-white rounded py-2 text-sm hover:bg-blue-700 disabled:opacity-60 disabled:cursor-not-allowed"
+    >
+      @if (loading()) {
+        <span
+          class="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+        ></span>
+        <span>Logging in...</span>
+      } @else {
+        <span>Login</span>
+      }
+    </button>
+
+    <p class="text-center text-xs text-gray-500">
+      Don't have an account?
+      <a routerLink="/auth/register" class="text-blue-600">Create yours</a>
+    </p>
+  </form>
+</div>
