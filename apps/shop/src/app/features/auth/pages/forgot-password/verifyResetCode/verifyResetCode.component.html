@@ -1,0 +1,30 @@
+<div class="flex min-h-screen w-full items-center justify-center bg-white font-mono">
+  <div class="flex w-full max-w-sm flex-col gap-6">
+
+    <a routerLink="/auth/forgotPassword"
+       class="flex h-9 w-9 items-center justify-center rounded border border-gray-200 text-slate-700 hover:bg-gray-50">
+      <svg lucideArrowLeft class="h-4 w-4"></svg>
+    </a>
+
+    <h1 class="font-sans text-2xl font-bold text-slate-800">Password Reset Sent</h1>
+
+    <div class="flex flex-col gap-4 text-sm text-slate-700">
+      <p>
+        We have sent a password reset link to:
+        <span class="block text-blue-600">{{ email() }}</span>
+      </p>
+
+      <p>Please check your inbox and follow the instructions to reset your password.</p>
+
+      <p class="text-xs text-gray-500">
+        If you don't see the email within a few minutes, check your spam or junk folder.
+      </p>
+    </div>
+
+    <p class="text-xs text-gray-500">
+      Don't have an account?
+      <a routerLink="/auth/register" class="text-blue-600 cursor-pointer">Create yours</a>
+    </p>
+
+  </div>
+</div>

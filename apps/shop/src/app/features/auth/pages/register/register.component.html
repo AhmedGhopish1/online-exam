@@ -1,0 +1,35 @@
+<div class="min-h-screen flex items-center justify-center bg-white font-mono">
+  <div class="w-full max-w-sm space-y-5">
+
+    @if (step() > 1) {
+      <div class="flex items-center">
+        @for (s of steps; track s) {
+          <span class="h-2 w-2 rounded-full"
+                [class]="s <= step() ? 'bg-blue-600' : 'bg-white border border-blue-600'"></span>
+          @if (!$last) {
+            <span class="h-px flex-1"
+                  [class]="s < step() ? 'bg-blue-600' : 'bg-gray-300'"></span>
+          }
+        }
+      </div>
+    }
+
+    @switch (step()) 
+     {
+       @case (1) { <app-email (SentedEmail)="EmailSent($event)" /> }
+       @case (2) { <app-verifyotp [email]="email()" (verified)="next()" (edit)="backToEmail()" /> }
+       @case (3) { <app-user-info (done)="onUserInfo($event)" /> }
+       @case (4) { 
+     <app-create-password  
+  title="Create Account"
+  subtitle="Create a strong password"
+  submitLabel="Create Account" 
+  [loading]="loading()" 
+  [errorMsg]="errorMsg()" 
+  (submitted)="onPassword($event)" /> 
+  }
+
+    }
+  </div>
+</div>
+
